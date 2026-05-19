@@ -1,0 +1,157 @@
+{
+  "app_name": "StepWise8361",
+  "app_description": "步数挑战与奖励",
+  "created_at": "2026-04-21T11:40:51.385841",
+  "pain_points": [
+    "用户需求未被现有产品很好满足",
+    "现有产品使用体验不佳",
+    "缺少个性化定制功能",
+    "数据统计和分析不够直观",
+    "用户界面和交互体验有改进空间"
+  ],
+  "user_personas": [
+    {
+      "name": "职场新人小明",
+      "age": "24岁",
+      "occupation": "互联网公司产品经理",
+      "pain": "工作忙，生活不规律，想要培养健康习惯",
+      "need": "简单易用，不要太复杂，能快速上手"
+    },
+    {
+      "name": "健身达人Lisa",
+      "age": "29岁",
+      "occupation": "健身教练",
+      "pain": "对自己要求高，需要数据化的跟踪和分析",
+      "need": "详细的数据统计，图表展示，目标设定"
+    },
+    {
+      "name": "学生党小王",
+      "age": "20岁",
+      "occupation": "大学生",
+      "pain": "自制力差，需要工具帮助提高效率",
+      "need": "免费或价格便宜，界面清爽，有激励机制"
+    }
+  ],
+  "mvp_features": {
+    "mvp": [
+      {
+        "name": "步数统计",
+        "description": "步数统计的核心功能，满足基础需求",
+        "priority": "P0 - 最高",
+        "user_value": "高 - 用户必须有这个功能才会使用"
+      },
+      {
+        "name": "每日挑战",
+        "description": "每日挑战的核心功能，满足基础需求",
+        "priority": "P0 - 最高",
+        "user_value": "高 - 用户必须有这个功能才会使用"
+      },
+      {
+        "name": "成就系统",
+        "description": "成就系统的核心功能，满足基础需求",
+        "priority": "P0 - 最高",
+        "user_value": "高 - 用户必须有这个功能才会使用"
+      }
+    ],
+    "future": [
+      {
+        "name": "社交分享",
+        "description": "社交分享的高级功能，提升用户体验"
+      },
+      {
+        "name": "数据导出",
+        "description": "支持CSV/PDF导出"
+      },
+      {
+        "name": "云端同步",
+        "description": "iCloud/CloudKit同步"
+      },
+      {
+        "name": "小组件",
+        "description": "iOS锁屏/桌面小组件"
+      },
+      {
+        "name": "快捷指令",
+        "description": "Siri Shortcuts支持"
+      },
+      {
+        "name": "健康数据",
+        "description": "Apple Health集成"
+      }
+    ]
+  },
+  "user_flows": [
+    {
+      "name": "首次启动流程",
+      "steps": [
+        "欢迎页介绍产品",
+        "用户进行简单设置",
+        "创建第一个项目/任务",
+        "开始使用核心功能"
+      ]
+    },
+    {
+      "name": "核心功能流程",
+      "steps": [
+        "打开App进入主界面",
+        "执行核心操作（记录/添加/标记）",
+        "获得即时反馈和更新",
+        "查看进度和统计"
+      ]
+    }
+  ],
+  "success_metrics": [
+    {
+      "name": "日活跃用户 (DAU)",
+      "target": "上线1个月后 DAU > 1000",
+      "measurement": "Firebase/第三方统计"
+    },
+    {
+      "name": "次日留存率",
+      "target": "> 40%",
+      "measurement": "用户登录/打开App统计"
+    },
+    {
+      "name": "7日留存率",
+      "target": "> 20%",
+      "measurement": "用户活跃度分析"
+    },
+    {
+      "name": "日均使用时长",
+      "target": "> 3分钟",
+      "measurement": "App使用时间统计"
+    },
+    {
+      "name": "用户评分",
+      "target": "App Store评分 > 4.5",
+      "measurement": "App Store评价"
+    },
+    {
+      "name": "付费转化率",
+      "target": "> 5% (如有付费功能)",
+      "measurement": "付费用户数 / 总用户数"
+    }
+  ],
+  "hypotheses": [
+    {
+      "hypothesis": "用户每天会打开App至少2次",
+      "validation": "统计日均打开次数",
+      "success": "日均打开次数 ≥ 2"
+    },
+    {
+      "hypothesis": "简洁的界面设计会让用户留存率提升20%",
+      "validation": "A/B测试不同界面版本",
+      "success": "简洁版留存率比复杂版高20%"
+    },
+    {
+      "hypothesis": "数据可视化会增加用户使用时长",
+      "validation": "对比有/无图表版本的使用时长",
+      "success": "有图表版本使用时长增加30%"
+    },
+    {
+      "hypothesis": "用户愿意为高级功能付费",
+      "validation": "推出付费版后观察付费转化率",
+      "success": "付费转化率 ≥ 5%"
+    }
+  ]
+}

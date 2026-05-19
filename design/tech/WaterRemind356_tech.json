@@ -1,0 +1,279 @@
+{
+  "app_name": "WaterRemind356",
+  "created_at": "2026-04-21T11:40:13.544225",
+  "tech_stack": {
+    "platform": "iOS 15.0+",
+    "language": "Swift 5.9",
+    "ui_framework": "SwiftUI",
+    "storage": "SwiftData / Core Data",
+    "architecture": "MVVM",
+    "dependency_management": "Swift Package Manager",
+    "analytics": "Firebase Analytics (可选)",
+    "crash_reporting": "Firebase Crashlytics (可选)",
+    "ci_cd": "Fastlane + GitHub Actions"
+  },
+  "architecture": {
+    "pattern": "MVVM + Clean Architecture",
+    "presentation_layer": "SwiftUI Views + ViewModels",
+    "domain_layer": "Use Cases + Entities",
+    "data_layer": "Repositories + Data Sources",
+    "modules": [
+      {
+        "name": "App Layer",
+        "responsibility": "App入口、依赖注入、配置管理"
+      },
+      {
+        "name": "Presentation Layer",
+        "responsibility": "UI组件、ViewModels、导航管理"
+      },
+      {
+        "name": "Domain Layer",
+        "responsibility": "业务逻辑、Use Cases、实体模型"
+      },
+      {
+        "name": "Data Layer",
+        "responsibility": "数据持久化、Repository模式"
+      },
+      {
+        "name": "Core Layer",
+        "responsibility": "工具类、扩展、通用组件"
+      }
+    ],
+    "dependency_rule": "内层不依赖外层，使用依赖倒置"
+  },
+  "data_models": [
+    {
+      "name": "WaterRecord",
+      "storage": "SwiftData",
+      "fields": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "amount",
+          "type": "Double (ml)"
+        },
+        {
+          "name": "date",
+          "type": "Date"
+        },
+        {
+          "name": "note",
+          "type": "String?"
+        },
+        {
+          "name": "createdAt",
+          "type": "Date"
+        }
+      ]
+    },
+    {
+      "name": "DailyGoal",
+      "storage": "SwiftData + AppStorage",
+      "fields": [
+        {
+          "name": "targetAmount",
+          "type": "Double (ml)"
+        },
+        {
+          "name": "startDate",
+          "type": "Date"
+        },
+        {
+          "name": "reminderEnabled",
+          "type": "Bool"
+        },
+        {
+          "name": "reminderInterval",
+          "type": "Int (minutes)"
+        }
+      ]
+    },
+    {
+      "name": "UserProfile",
+      "storage": "AppStorage",
+      "fields": [
+        {
+          "name": "gender",
+          "type": "Enum"
+        },
+        {
+          "name": "weight",
+          "type": "Double (kg)"
+        },
+        {
+          "name": "activityLevel",
+          "type": "Enum"
+        },
+        {
+          "name": "theme",
+          "type": "Enum"
+        }
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "name": "WaterRecordRepository",
+      "responsibility": "饮水记录的数据管理",
+      "methods": [
+        "addRecord(_ amount: Double, date: Date, note: String?) async throws",
+        "fetchRecords(for date: Date) async throws -> [WaterRecord]",
+        "deleteRecord(_ id: UUID) async throws",
+        "getDailyTotal(for date: Date) async throws -> Double"
+      ]
+    },
+    {
+      "name": "GoalManager",
+      "responsibility": "目标管理和进度计算",
+      "methods": [
+        "setDailyTarget(_ amount: Double)",
+        "getDailyTarget() -> Double",
+        "calculateProgress(for date: Date) async throws -> Double",
+        "isGoalAchieved(for date: Date) async throws -> Bool"
+      ]
+    },
+    {
+      "name": "ReminderManager",
+      "responsibility": "本地通知管理",
+      "methods": [
+        "requestNotificationPermission() async throws -> Bool",
+        "scheduleReminders(from start: Date, interval: Int)",
+        "cancelAllReminders()",
+        "updateReminderSettings(enabled: Bool, interval: Int)"
+      ]
+    },
+    {
+      "name": "AnalyticsService",
+      "responsibility": "数据分析和统计",
+      "methods": [
+        "getWeeklyStats() async throws -> [DailyStat]",
+        "getMonthlyStats() async throws -> [DailyStat]",
+        "calculateStreak() async throws -> Int",
+        "getAchievements() async throws -> [Achievement]"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk": "SwiftData在iOS 15上的兼容性",
+      "probability": "中",
+      "impact": "高",
+      "mitigation": "准备Core Data备选方案，充分测试iOS 15设备"
+    },
+    {
+      "risk": "App审核被拒（数据权限、隐私政策）",
+      "probability": "中",
+      "impact": "高",
+      "mitigation": "严格遵守Apple指南，提供清晰的隐私政策"
+    },
+    {
+      "risk": "性能问题（大量数据时）",
+      "probability": "低",
+      "impact": "中",
+      "mitigation": "使用分页加载，优化数据库查询，添加索引"
+    },
+    {
+      "risk": "数据迁移问题（版本更新时）",
+      "probability": "中",
+      "impact": "高",
+      "mitigation": "设计良好的迁移策略，充分测试迁移流程"
+    },
+    {
+      "risk": "用户隐私和数据安全",
+      "probability": "低",
+      "impact": "严重",
+      "mitigation": "使用加密存储，不收集敏感数据，提供数据删除选项"
+    }
+  ],
+  "performance": [
+    {
+      "area": "App启动时间",
+      "target": "< 400ms",
+      "strategy": "延迟初始化非核心模块，使用异步加载"
+    },
+    {
+      "area": "列表滚动性能",
+      "target": "60fps",
+      "strategy": "使用LazyVStack，图片缓存，避免复杂计算"
+    },
+    {
+      "area": "内存占用",
+      "target": "< 50MB",
+      "strategy": "及时释放资源，使用弱引用，避免循环引用"
+    },
+    {
+      "area": "数据库查询",
+      "target": "< 50ms",
+      "strategy": "添加索引，批量操作，后台线程执行"
+    },
+    {
+      "area": "电池使用",
+      "target": "优化",
+      "strategy": "减少后台活动，智能通知，批量数据同步"
+    }
+  ],
+  "development_plan": [
+    {
+      "phase": "Day 1: 基础架构搭建",
+      "duration": "1天",
+      "tasks": [
+        "项目初始化",
+        "搭建基础架构",
+        "配置开发环境",
+        "编写技术文档"
+      ]
+    },
+    {
+      "phase": "Day 2-3: 数据层开发",
+      "duration": "2天",
+      "tasks": [
+        "设计数据模型",
+        "实现Repository",
+        "数据迁移方案",
+        "单元测试"
+      ]
+    },
+    {
+      "phase": "Day 4-5: 业务逻辑层",
+      "duration": "2天",
+      "tasks": [
+        "实现Use Cases",
+        "Domain Services",
+        "ViewModels",
+        "逻辑测试"
+      ]
+    },
+    {
+      "phase": "Day 6-7: UI层开发",
+      "duration": "2天",
+      "tasks": [
+        "实现主界面",
+        "实现统计界面",
+        "实现设置界面",
+        "动画效果"
+      ]
+    },
+    {
+      "phase": "Day 8-9: 测试和优化",
+      "duration": "2天",
+      "tasks": [
+        "集成测试",
+        "性能优化",
+        "bug修复",
+        "边缘情况处理"
+      ]
+    },
+    {
+      "phase": "Day 10: 打包和发布准备",
+      "duration": "1天",
+      "tasks": [
+        "UI/UX polish",
+        "配置截图",
+        "填写元数据",
+        "Archive测试"
+      ]
+    }
+  ]
+}

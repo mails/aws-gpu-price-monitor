@@ -1,0 +1,57 @@
+{
+  "app": {
+    "name": "PrankMaster",
+    "bundle_id": "com.autoapp.prankmaster",
+    "price": 1.99,
+    "price_tier": "Tier 2",
+    "category": {
+      "primary": "Entertainment",
+      "secondary": "Photo & Video"
+    },
+    "age_rating": "9+"
+  },
+  "app_store": {
+    "subtitle": "Soundboard & Comedy Clips",
+    "promotional_text": "Create funny sound moments, fictional scene cards, and quick reaction clips for parties, skits, and social posts. One purchase. No ads. No subscriptions.",
+    "description": "PrankMaster is a fast comedy toolkit for parties, skits, and reaction clips.\n\nFEATURES:\n- Reaction Soundboard - Play curated funny, scare, and party sounds instantly\n- Scene Studio - Build fictional chat-style joke cards with templates and captions\n- Reaction Recorder - Trigger a sound, start a countdown, and capture the reaction\n- Quick Export - Save vertical clips or images and share anywhere with the iOS share sheet\n- Offline Friendly - Core sounds and templates work without ads or a network connection\n\nWHY PEOPLE BUY IT:\n- Faster than stitching together several free apps\n- One-time purchase, no subscriptions, no ads\n- Built for quick laughs at parties, group chats, and short-form video\n- Clear, creator-friendly workflows instead of clutter\n\nIMPORTANT:\n- No real phone calls or text messages are sent\n- Scene templates are fictional and not replicas of real messaging UIs",
+    "keywords": [
+      "soundboard",
+      "funny sounds",
+      "reaction clip",
+      "party sounds",
+      "comedy app",
+      "joke app",
+      "meme maker",
+      "skit creator"
+    ]
+  },
+  "screenshots": {
+    "required_sizes": [
+      {
+        "name": "6.7-inch",
+        "width": 1290,
+        "height": 2796
+      },
+      {
+        "name": "6.5-inch",
+        "width": 1242,
+        "height": 2688
+      }
+    ],
+    "suggested_content": [
+      "Hero shot - Hit Play. Capture The Reaction.",
+      "Reaction Soundboard quick deck and favorites",
+      "Scene Studio fictional joke card templates",
+      "Reaction Recorder countdown and front camera capture",
+      "Quick Export ready for social posting"
+    ]
+  },
+  "age_rating": {
+    "parental_control": false,
+    "age_verification": false,
+    "unrestricted_web_access": false,
+    "user_generated_content": false,
+    "messaging": false,
+    "advertising": false
+  }
+}

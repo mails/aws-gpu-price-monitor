@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceMorph Screenshot Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .screenshot-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .phone-frame {
+            width: 430px;
+            height: 932px;
+            background: #000;
+            border-radius: 50px;
+            padding: 12px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.3);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 34px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            z-index: 100;
+        }
+
+        .screen-content {
+            padding: 50px 20px 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+        }
+
+        .screenshot-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        /* === 截图 1: 主界面 === */
+        .s1-header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .s1-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            color: #6C5CE7;
+        }
+
+        .s1-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .s1-subtitle {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .s1-record-btn {
+            width: 120px;
+            height: 120px;
+            border-radius: 60px;
+            background: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 100%);
+            margin: 40px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4);
+        }
+
+        .s1-record-btn span {
+            font-size: 50px;
+            color: #fff;
+        }
+
+        .s1-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* === 截图 2: 音效列表 === */
+        .s2-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px;
+        }
+
+        .effects-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 0 20px;
+        }
+
+        .effect-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 16px 8px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .effect-card.selected {
+            background: rgba(108, 92, 231, 0.15);
+            border-color: #6C5CE7;
+        }
+
+        .effect-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .effect-name {
+            font-size: 12px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .effect-card.selected .effect-name {
+            color: #6C5CE7;
+        }
+
+        /* === 截图 3: 录音中 === */
+        .s3-recording {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .s3-pulse {
+            width: 140px;
+            height: 140px;
+            border-radius: 70px;
+            background: #FF3B30;
+            margin: 0 auto 30px;
+            position: relative;
+            animation: pulse 1.5s infinite;
+        }
+
+        .s3-pulse::before, .s3-pulse::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 70px;
+            border: 4px solid #FF3B30;
+            animation: ripple 1.5s infinite;
+        }
+
+        .s3-pulse::after {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .s3-stop-btn {
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border-radius: 6px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .s3-status {
+            font-size: 20px;
+            font-weight: 600;
+            color: #FF3B30;
+        }
+
+        .s3-waveform {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 40px;
+        }
+
+        .s3-bar {
+            width: 8px;
+            background: #6C5CE7;
+            border-radius: 4px;
+            animation: wave 0.5s infinite alternate;
+        }
+
+        @keyframes wave {
+            from { height: 20px; }
+            to { height: 60px; }
+        }
+
+        /* === 截图 4: 模板页面 === */
+        .s4-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px;
+        }
+
+        .templates-scroll {
+            display: flex;
+            gap: 12px;
+            padding: 0 20px;
+            overflow-x: auto;
+        }
+
+        .template-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 20px;
+            min-width: 160px;
+            color: #fff;
+        }
+
+        .template-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .template-phrase {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+
+        .template-effect {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        /* === 截图 5: 分享页面 === */
+        .s5-success {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .s5-check {
+            width: 100px;
+            height: 100px;
+            border-radius: 50px;
+            background: #34C759;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #fff;
+        }
+
+        .s5-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .s5-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .s5-actions {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .s5-action {
+            text-align: center;
+            color: #6C5CE7;
+        }
+
+        .s5-action-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        .s5-action-label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* 标题卡片 */
+        .caption-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .caption-title {
+            font-size: 36px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .caption-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="screenshot-container">
+
+        <!-- 截图 1 -->
+        <div class="wrapper">
+            <div class="caption-card">
+                <div class="caption-title">VoiceMorph</div>
+                <div class="caption-subtitle">Transform your voice instantly!</div>
+            </div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="notch"></div>
+                    <div class="screen-content">
+                        <div class="s1-header">
+                            <div class="s1-tag">🔥 Trending on TikTok</div>
+                            <div class="s1-icon">🎤</div>
+                            <div class="s1-title">VoiceMorph</div>
+                            <div class="s1-subtitle">Turn your voice<br>into a robot!</div>
+                        </div>
+                        <div class="s1-record-btn">
+                            <span>🎙️</span>
+                        </div>
+                        <div style="text-align: center; color: #666; font-size: 16px;">
+                            Tap to record, start morphing!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 截图 2 -->
+        <div class="wrapper">
+            <div class="caption-card">
+                <div class="caption-title">8 Effects</div>
+                <div class="caption-subtitle">Robot, Monster, Alien & more</div>
+            </div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="notch"></div>
+                    <div class="screen-content">
+                        <div class="s2-title">🎵 Voice Effects</div>
+                        <div class="effects-grid">
+                            <div class="effect-card selected">
+                                <div class="effect-icon">🤖</div>
+                                <div class="effect-name">Robot</div>
+                            </div>
+                            <div class="effect-card">
+                                <div class="effect-icon">👹</div>
+                                <div class="effect-name">Monster</div>
+                            </div>
+                            <div class="effect-card">
+                                <div class="effect-icon">🐰</div>
+                                <div class="effect-name">Chipmunk</div>
+                            </div>
+                            <div class="effect-card">
+                                <div class="effect-icon">👽</div>
+                                <div class="effect-name">Alien</div>
+                            </div>
+                            <div class="effect-card">
+                                <div class="effect-icon">🌊</div>
+                                <div class="effect-name">Echo</div>
+                            </div>
+                            <div class="effect-card">
+                                <div class="effect-icon">🎸</div>
+                                <div class="effect-name">Deep</div>
+                            </div>
+                            <div class="effect-card">
+                                <div class="effect-icon">🎈</div>
+                                <div class="effect-name">Helium</div>
+                            </div>
+                            <div class="effect-card">
+                                <div class="effect-icon">😊</div>
+                                <div class="effect-name">Normal</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 截图 3 -->
+        <div class="wrapper">
+            <div class="caption-card">
+                <div class="caption-title">One-Tap Record</div>
+                <div class="caption-subtitle">Simple & easy to use</div>
+            </div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="notch"></div>
+                    <div class="screen-content">
+                        <div class="s3-recording">
+                            <div class="s3-pulse">
+                                <div class="s3-stop-btn"></div>
+                            </div>
+                            <div class="s3-status">🔴 Recording...</div>
+                            <div class="s3-waveform">
+                                <div class="s3-bar" style="animation-delay: 0s;"></div>
+                                <div class="s3-bar" style="animation-delay: 0.1s;"></div>
+                                <div class="s3-bar" style="animation-delay: 0.2s;"></div>
+                                <div class="s3-bar" style="animation-delay: 0.3s;"></div>
+                                <div class="s3-bar" style="animation-delay: 0.4s;"></div>
+                                <div class="s3-bar" style="animation-delay: 0.3s;"></div>
+                                <div class="s3-bar" style="animation-delay: 0.2s;"></div>
+                                <div class="s3-bar" style="animation-delay: 0.1s;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 截图 4 -->
+        <div class="wrapper">
+            <div class="caption-card">
+                <div class="caption-title">Templates</div>
+                <div class="caption-subtitle">TikTok-ready voiceovers</div>
+            </div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="notch"></div>
+                    <div class="screen-content">
+                        <div class="s4-title">✨ Popular Templates</div>
+                        <div class="templates-scroll">
+                            <div class="template-card">
+                                <div class="template-title">📰 Breaking News</div>
+                                <div class="template-phrase">"Breaking News:..."</div>
+                                <div class="template-effect">🎸 Deep Voice</div>
+                            </div>
+                            <div class="template-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <div class="template-title">🎉 We Did It!</div>
+                                <div class="template-phrase">"We did it! 🎉"</div>
+                                <div class="template-effect">🤖 Robot</div>
+                            </div>
+                            <div class="template-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                <div class="template-title">👽 Greetings</div>
+                                <div class="template-phrase">"Greetings, humans..."</div>
+                                <div class="template-effect">👽 Alien</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 截图 5 -->
+        <div class="wrapper">
+            <div class="caption-card">
+                <div class="caption-title">Save & Share</div>
+                <div class="caption-subtitle">Export & share in one tap</div>
+            </div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="notch"></div>
+                    <div class="screen-content">
+                        <div class="s5-success">
+                            <div class="s5-check">✓</div>
+                            <div class="s5-title">✅ Saved Successfully!</div>
+                            <div class="s5-subtitle">Your voice is ready</div>
+                            <div class="s5-actions">
+                                <div class="s5-action">
+                                    <div class="s5-action-icon">🔄</div>
+                                    <div class="s5-action-label">Re-Record</div>
+                                </div>
+                                <div class="s5-action">
+                                    <div class="s5-action-icon">▶️</div>
+                                    <div class="s5-action-label">Play</div>
+                                </div>
+                                <div class="s5-action">
+                                    <div class="s5-action-icon">📤</div>
+                                    <div class="s5-action-label">Share</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        console.log('Screenshot generator loaded! Use your browser screenshot tool to save each one.');
+    </script>
+</body>
+</html>

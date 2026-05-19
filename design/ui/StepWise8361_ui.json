@@ -1,0 +1,128 @@
+{
+  "app_name": "StepWise8361",
+  "created_at": "2026-04-21T11:40:51.423159",
+  "design_system": {
+    "style": "现代简约 - iOS 16风格",
+    "colors": {
+      "primary": "#007AFF",
+      "secondary": "#34C759",
+      "background": "#FFFFFF",
+      "surface": "#F2F2F7",
+      "text": "#1D1D1F",
+      "accent": "#007AFF",
+      "success": "#34C759",
+      "warning": "#FF9500",
+      "error": "#FF3B30"
+    },
+    "typography": "SF Pro - iOS系统字体",
+    "spacing": "8px栅格系统",
+    "border_radius": "12px",
+    "shadows": "iOS 16标准阴影"
+  },
+  "screens": [
+    {
+      "name": "主界面",
+      "layout": "垂直布局 + 卡片式",
+      "components": [
+        "顶部标题区域",
+        "核心功能区域",
+        "数据展示区域",
+        "快捷操作按钮",
+        "底部导航"
+      ],
+      "interaction": "点击、长按、滑动等标准手势"
+    },
+    {
+      "name": "统计界面",
+      "layout": "图表 + 列表",
+      "components": [
+        "时间分段控制",
+        "数据可视化图表",
+        "关键指标卡片",
+        "详细列表"
+      ],
+      "interaction": "切换时间周期，查看详情"
+    },
+    {
+      "name": "设置界面",
+      "layout": "分组列表",
+      "components": [
+        "偏好设置组",
+        "通知设置组",
+        "数据管理组",
+        "关于组"
+      ],
+      "interaction": "标准iOS设置界面交互"
+    }
+  ],
+  "navigation": {
+    "pattern": "UITabBarController - 底部标签栏",
+    "tabs": [
+      "首页",
+      "统计",
+      "设置"
+    ],
+    "icons": [
+      "house.fill",
+      "chart.bar.fill",
+      "gearshape.fill"
+    ],
+    "haptic_feedback": true
+  },
+  "animations": [
+    {
+      "name": "进度环动画",
+      "type": "CAShapeLayer - 路径动画",
+      "duration": "0.5s",
+      "use_case": "添加记录后更新进度环"
+    },
+    {
+      "name": "卡片入场动画",
+      "type": "Spring - 弹簧动画",
+      "duration": "0.6s",
+      "use_case": "界面加载时卡片依次出现"
+    },
+    {
+      "name": "按钮点击反馈",
+      "type": "Scale - 缩放动画",
+      "duration": "0.1s",
+      "use_case": "按钮点击时的缩放反馈"
+    },
+    {
+      "name": "转场动画",
+      "type": "Custom - 自定义转场",
+      "duration": "0.35s",
+      "use_case": "界面之间的切换"
+    },
+    {
+      "name": "成就庆祝动画",
+      "type": "Particle - 粒子效果",
+      "duration": "2s",
+      "use_case": "达成目标时的庆祝效果"
+    }
+  ],
+  "responsive": {
+    "devices": [
+      "iPhone SE",
+      "iPhone 14",
+      "iPhone 14 Pro",
+      "iPhone 14 Pro Max",
+      "iPad"
+    ],
+    "orientations": [
+      "竖屏",
+      "横屏"
+    ],
+    "dark_mode": true,
+    "dynamic_type": true,
+    "layout_adaptation": "Auto Layout + Size Classes"
+  },
+  "accessibility": {
+    "voiceover": true,
+    "dynamic_type": true,
+    "contrast": "WCAG AA级标准",
+    "reduce_motion": "支持减弱动画选项",
+    "voice_control": "支持语音控制",
+    "switch_control": "支持切换控制"
+  }
+}

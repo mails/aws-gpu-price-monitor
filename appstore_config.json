@@ -1,0 +1,119 @@
+{
+  "app": {
+    "name": "VoiceMorphX",
+    "name_alternatives": [
+      "MorphVoice",
+      "VoiceChangerX",
+      "MorphIt",
+      "VoiceMorph Pro",
+      "VoiceFX",
+      "SoundMorph",
+      "VoiceMorph Lab",
+      "MorphMyVoice"
+    ],
+    "bundle_id": "com.autoapp.voicemorphx",
+    "price": 1.99,
+    "price_tier": "Tier 2",
+    "category": {
+      "primary": "Entertainment",
+      "secondary": "Photo & Video"
+    },
+    "age_rating": "4+"
+  },
+
+  "app_store": {
+    "subtitle": "Transform your voice instantly!",
+    "promotional_text": "Transform your voice instantly! VoiceMorph lets you record with 8 amazing effects. Perfect for TikTok, pranking friends, and sharing to social media. Download now!",
+    "description": "VoiceMorph - Transform Your Voice Instantly!\n\nUnleash your creativity with VoiceMorph, the ultimate voice changing app! Whether you're making TikTok videos, pranking friends, or just having fun, VoiceMorph has everything you need.\n\nFEATURES:\nRecord & Morph - One-tap recording with instant voice effects\n8 Amazing Effects - Robot, Monster, Chipmunk, Alien, Echo, Deep, Helium, and Normal\nTikTok Templates - Ready-to-use templates for viral content\nSave & Share - Save your creations and share directly to TikTok, Instagram, YouTube, and more\nBeautiful Design - Clean, modern interface that's easy to use\n\nPERFECT FOR:\nTikTok creators\nSocial media content\nPranking friends & family\nHaving fun with voice effects\nCreating unique audio content\n\nDownload VoiceMorph now and let your voice be heard!",
+    "keywords": [
+      "voice changer",
+      "voice morph",
+      "sound effects",
+      "voice effects",
+      "tiktok",
+      "voice recorder",
+      "audio effects",
+      "sound changer",
+      "robot voice",
+      "funny sounds",
+      "voice transformer",
+      "voice modulator",
+      "prank app",
+      "voice filter",
+      "audio recorder",
+      "social media",
+      "viral content"
+    ],
+    "keywords_secondary": [
+      "alien voice",
+      "monster voice",
+      "chipmunk voice",
+      "helium voice",
+      "echo effect",
+      "deep voice",
+      "voice actor",
+      "voice over",
+      "soundboard",
+      "audio effects",
+      "funny voice",
+      "voice studio",
+      "sound effects app",
+      "voice editor",
+      "audio editor"
+    ]
+  },
+
+  "age_rating_options": {
+    "parental_control": false,
+    "age_verification": false,
+    "unrestricted_web_access": false,
+    "user_generated_content": false,
+    "messaging": false,
+    "advertising": false
+  },
+
+  "screenshots": {
+    "required_sizes": [
+      {
+        "name": "6.7-inch Display",
+        "width": 1290,
+        "height": 2796,
+        "devices": ["iPhone 15 Pro Max", "iPhone 14 Pro Max"]
+      },
+      {
+        "name": "6.5-inch Display",
+        "width": 1242,
+        "height": 2688,
+        "devices": ["iPhone 14 Plus", "iPhone 13 Pro Max"]
+      }
+    ],
+    "suggested_content": [
+      "Main screen - recording button",
+      "Voice effects selection",
+      "Recording in progress",
+      "Templates screen",
+      "Result / share screen"
+    ]
+  },
+
+  "project": {
+    "location": "/Users/bytedance/Documents/vsCode/build/VoiceMorph3254/",
+    "team_id": "K44N94HF12",
+    "features": [
+      "8 voice effects",
+      "Recording with audio engine",
+      "Template system",
+      "Share sheet integration",
+      "SwiftUI interface"
+    ]
+  },
+
+  "deployment_checklist": {
+    "choose_app_name": false,
+    "upload_screenshots": false,
+    "fill_metadata": false,
+    "set_price": false,
+    "archive_and_upload": false,
+    "submit_for_review": false
+  }
+}

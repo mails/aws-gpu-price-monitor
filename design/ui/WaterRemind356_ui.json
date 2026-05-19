@@ -1,0 +1,131 @@
+{
+  "app_name": "WaterRemind356",
+  "created_at": "2026-04-21T11:40:13.501089",
+  "design_system": {
+    "style": "清新简约 - 水元素风格",
+    "colors": {
+      "primary": "#007AFF",
+      "secondary": "#5AC8FA",
+      "background": "#FFFFFF",
+      "surface": "#F8FAFF",
+      "text": "#1D1D1F",
+      "accent": "#007AFF",
+      "success": "#34C759",
+      "warning": "#FF9500",
+      "error": "#FF3B30"
+    },
+    "typography": "SF Pro - iOS系统字体",
+    "spacing": "8px栅格系统",
+    "border_radius": "12px",
+    "shadows": "iOS 16风格柔和阴影"
+  },
+  "screens": [
+    {
+      "name": "主界面 - 今日饮水",
+      "layout": "垂直滚动 + 卡片式布局",
+      "components": [
+        "顶部状态栏（日期、周几）",
+        "大卡片：今日进度环 + 已饮水量/目标",
+        "快捷按钮：常用饮水量（200ml, 350ml, 500ml）",
+        "自定义添加按钮",
+        "今日饮水记录列表",
+        "底部标签导航"
+      ],
+      "interaction": "点击卡片添加，长按自定义，滑动删除记录"
+    },
+    {
+      "name": "统计界面",
+      "layout": "分段控制 + 图表展示",
+      "components": [
+        "分段控制（日/周/月/年）",
+        "趋势折线图",
+        "完成率柱状图",
+        "关键数据卡片",
+        "洞察和建议区域"
+      ],
+      "interaction": "切换时间段查看，点击数据点看详情"
+    },
+    {
+      "name": "设置界面",
+      "layout": "分组列表样式",
+      "components": [
+        "个人信息组（目标、性别、体重）",
+        "提醒设置组（开关、时间、频率）",
+        "外观设置组（主题、颜色）",
+        "数据管理组（导出、备份）",
+        "关于组（版本、反馈）"
+      ],
+      "interaction": "标准列表交互，开关即时生效"
+    }
+  ],
+  "navigation": {
+    "pattern": "UITabBarController - 底部标签栏",
+    "tabs": [
+      "今日",
+      "统计",
+      "设置"
+    ],
+    "icons": [
+      "drop.fill",
+      "chart.bar.fill",
+      "gearshape.fill"
+    ],
+    "haptic_feedback": true
+  },
+  "animations": [
+    {
+      "name": "进度环动画",
+      "type": "CAShapeLayer - 路径动画",
+      "duration": "0.5s",
+      "use_case": "添加记录后更新进度环"
+    },
+    {
+      "name": "卡片入场动画",
+      "type": "Spring - 弹簧动画",
+      "duration": "0.6s",
+      "use_case": "界面加载时卡片依次出现"
+    },
+    {
+      "name": "按钮点击反馈",
+      "type": "Scale - 缩放动画",
+      "duration": "0.1s",
+      "use_case": "按钮点击时的缩放反馈"
+    },
+    {
+      "name": "转场动画",
+      "type": "Custom - 自定义转场",
+      "duration": "0.35s",
+      "use_case": "界面之间的切换"
+    },
+    {
+      "name": "成就庆祝动画",
+      "type": "Particle - 粒子效果",
+      "duration": "2s",
+      "use_case": "达成目标时的庆祝效果"
+    }
+  ],
+  "responsive": {
+    "devices": [
+      "iPhone SE",
+      "iPhone 14",
+      "iPhone 14 Pro",
+      "iPhone 14 Pro Max",
+      "iPad"
+    ],
+    "orientations": [
+      "竖屏",
+      "横屏"
+    ],
+    "dark_mode": true,
+    "dynamic_type": true,
+    "layout_adaptation": "Auto Layout + Size Classes"
+  },
+  "accessibility": {
+    "voiceover": true,
+    "dynamic_type": true,
+    "contrast": "WCAG AA级标准",
+    "reduce_motion": "支持减弱动画选项",
+    "voice_control": "支持语音控制",
+    "switch_control": "支持切换控制"
+  }
+}

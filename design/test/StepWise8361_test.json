@@ -1,0 +1,157 @@
+{
+  "app_name": "StepWise8361",
+  "created_at": "2026-04-21T11:40:51.497868",
+  "test_strategy": {
+    "types": [
+      "功能测试",
+      "边界测试",
+      "异常测试",
+      "UI测试",
+      "性能测试",
+      "安全测试"
+    ],
+    "coverage_target": "功能覆盖率 > 90%，分支覆盖率 > 80%",
+    "methodology": "黑盒测试为主，白盒测试补充",
+    "test_automation": "关键路径自动化，手工测试覆盖边缘场景",
+    "device_strategy": "主流设备全覆盖，老旧设备抽样测试"
+  },
+  "functional_tests": [
+    {
+      "id": "FT-001",
+      "name": "核心功能测试",
+      "precondition": "App已安装并打开",
+      "steps": [
+        "执行核心操作",
+        "观察结果",
+        "验证数据正确性"
+      ],
+      "expected_result": "功能正常工作，数据准确",
+      "priority": "P0"
+    },
+    {
+      "id": "FT-002",
+      "name": "数据持久化测试",
+      "precondition": "已添加数据",
+      "steps": [
+        "添加数据",
+        "关闭App",
+        "重新打开App",
+        "验证数据存在"
+      ],
+      "expected_result": "数据正确保存和加载",
+      "priority": "P0"
+    }
+  ],
+  "boundary_tests": [
+    {
+      "name": "空输入测试",
+      "input": "必填字段留空",
+      "expected": "显示必填提示",
+      "reason": "空值验证"
+    },
+    {
+      "name": "超长输入",
+      "input": "输入超过限制的字符数",
+      "expected": "自动截断或提示超长",
+      "reason": "边界值测试"
+    }
+  ],
+  "error_tests": [
+    {
+      "scenario": "存储空间不足",
+      "trigger": "设备存储空间几乎用完时添加数据",
+      "handling": "显示存储空间不足提示，允许用户清理数据"
+    },
+    {
+      "scenario": "App被系统终止",
+      "trigger": "在添加数据时Home键退出App",
+      "handling": "App重启后数据应正确恢复"
+    },
+    {
+      "scenario": "日期跨天",
+      "trigger": "在23:59添加记录",
+      "handling": "记录应归入新的一天"
+    },
+    {
+      "scenario": "时区切换",
+      "trigger": "修改设备时区",
+      "handling": "数据应正确显示，不出现时间异常"
+    },
+    {
+      "scenario": "系统语言切换",
+      "trigger": "切换App语言",
+      "handling": "界面文字正确切换，无乱码"
+    }
+  ],
+  "ui_tests": [
+    {
+      "name": "深色模式测试",
+      "checkpoints": "所有界面在深色模式下颜色正确、对比度足够、文字可读",
+      "devices": "iPhone 14 Pro, iPhone 14 Pro Max"
+    },
+    {
+      "name": "动态字体测试",
+      "checkpoints": "所有文字随系统字体大小调整，无截断或溢出",
+      "devices": "iPhone SE (小字体), iPhone 14 (大字体)"
+    },
+    {
+      "name": "横屏布局测试",
+      "checkpoints": "横屏模式下布局合理，无显示异常",
+      "devices": "iPad Air, iPad Pro"
+    },
+    {
+      "name": "动画流畅度测试",
+      "checkpoints": "所有动画达到60fps，无卡顿",
+      "devices": "iPhone SE (较老设备)"
+    },
+    {
+      "name": "Haptic反馈测试",
+      "checkpoints": "按钮点击和重要操作有正确的触觉反馈",
+      "devices": "iPhone 14 Pro (Taptic Engine)"
+    }
+  ],
+  "performance_tests": [
+    {
+      "name": "启动时间测试",
+      "metric": "冷启动时间",
+      "target": "< 2秒",
+      "method": "使用Instruments测量从点击图标到主界面显示"
+    },
+    {
+      "name": "内存占用测试",
+      "metric": "正常使用内存",
+      "target": "< 80MB",
+      "method": "使用Xcode Instruments内存分析"
+    },
+    {
+      "name": "列表滚动测试",
+      "metric": "帧率",
+      "target": "稳定60fps",
+      "method": "滚动1000条记录的列表，观察帧率"
+    },
+    {
+      "name": "大数据库查询",
+      "metric": "查询时间",
+      "target": "< 100ms",
+      "method": "查询包含10000条记录的数据库"
+    }
+  ],
+  "security_tests": [
+    {
+      "name": "数据加密测试",
+      "checkpoints": "敏感数据存储使用加密，不以明文形式保存"
+    },
+    {
+      "name": "隐私政策测试",
+      "checkpoints": "App包含清晰的隐私政策，符合Apple要求"
+    },
+    {
+      "name": "权限请求测试",
+      "checkpoints": "所有权限请求都有清晰的用途说明"
+    },
+    {
+      "name": "第三方SDK检测",
+      "checkpoints": "无未声明的数据收集行为"
+    }
+  ]
+}

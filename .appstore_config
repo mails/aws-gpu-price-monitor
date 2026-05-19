@@ -1,0 +1,12 @@
+# App Store Connect API 配置
+# 已自动生成 - 请填写 ISSUER_ID
+
+# API Key ID
+KEY_ID=DZ3YFDR426
+
+# Issuer ID（在 App Store Connect 页面顶部找到）
+# 请粘贴你的 Issuer ID 到下面这一行
+ISSUER_ID=74ef0238-1750-4681-b3c2-6ba129418b0b
+
+# 私钥文件路径
+PRIVATE_KEY_PATH=/Users/bytedance/.keys/AuthKey_DZ3YFDR426.p8

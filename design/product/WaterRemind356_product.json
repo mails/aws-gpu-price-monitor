@@ -1,0 +1,166 @@
+{
+  "app_name": "WaterRemind356",
+  "app_description": "智能饮水提醒",
+  "created_at": "2026-04-21T11:40:13.458323",
+  "pain_points": [
+    "忘记喝水，每天饮水量不足",
+    "没有便捷的记录方式，坚持不下来",
+    "缺少数据反馈，不知道自己的饮水规律",
+    "提醒方式太生硬，容易引起反感",
+    "无法根据个人情况定制目标"
+  ],
+  "user_personas": [
+    {
+      "name": "职场新人小明",
+      "age": "24岁",
+      "occupation": "互联网公司产品经理",
+      "pain": "工作忙，生活不规律，想要培养健康习惯",
+      "need": "简单易用，不要太复杂，能快速上手"
+    },
+    {
+      "name": "健身达人Lisa",
+      "age": "29岁",
+      "occupation": "健身教练",
+      "pain": "对自己要求高，需要数据化的跟踪和分析",
+      "need": "详细的数据统计，图表展示，目标设定"
+    },
+    {
+      "name": "学生党小王",
+      "age": "20岁",
+      "occupation": "大学生",
+      "pain": "自制力差，需要工具帮助提高效率",
+      "need": "免费或价格便宜，界面清爽，有激励机制"
+    }
+  ],
+  "mvp_features": {
+    "mvp": [
+      {
+        "name": "饮水记录",
+        "description": "饮水记录的核心功能，满足基础需求",
+        "priority": "P0 - 最高",
+        "user_value": "高 - 用户必须有这个功能才会使用"
+      },
+      {
+        "name": "目标设定",
+        "description": "目标设定的核心功能，满足基础需求",
+        "priority": "P0 - 最高",
+        "user_value": "高 - 用户必须有这个功能才会使用"
+      },
+      {
+        "name": "智能提醒",
+        "description": "智能提醒的核心功能，满足基础需求",
+        "priority": "P0 - 最高",
+        "user_value": "高 - 用户必须有这个功能才会使用"
+      }
+    ],
+    "future": [
+      {
+        "name": "健康统计",
+        "description": "健康统计的高级功能，提升用户体验"
+      },
+      {
+        "name": "数据导出",
+        "description": "支持CSV/PDF导出"
+      },
+      {
+        "name": "云端同步",
+        "description": "iCloud/CloudKit同步"
+      },
+      {
+        "name": "小组件",
+        "description": "iOS锁屏/桌面小组件"
+      },
+      {
+        "name": "快捷指令",
+        "description": "Siri Shortcuts支持"
+      },
+      {
+        "name": "健康数据",
+        "description": "Apple Health集成"
+      }
+    ]
+  },
+  "user_flows": [
+    {
+      "name": "首次启动流程",
+      "steps": [
+        "欢迎页展示产品价值",
+        "用户设定每日饮水目标",
+        "设置提醒时间和频率",
+        "进入主界面，开始使用"
+      ]
+    },
+    {
+      "name": "记录饮水流程",
+      "steps": [
+        "点击主界面饮水按钮",
+        "选择饮水量（或自定义）",
+        "确认添加",
+        "看到进度更新，获得即时反馈"
+      ]
+    },
+    {
+      "name": "查看统计流程",
+      "steps": [
+        "切换到统计标签页",
+        "查看今日/本周/本月数据",
+        "浏览图表和趋势",
+        "获得洞察和建议"
+      ]
+    }
+  ],
+  "success_metrics": [
+    {
+      "name": "日活跃用户 (DAU)",
+      "target": "上线1个月后 DAU > 1000",
+      "measurement": "Firebase/第三方统计"
+    },
+    {
+      "name": "次日留存率",
+      "target": "> 40%",
+      "measurement": "用户登录/打开App统计"
+    },
+    {
+      "name": "7日留存率",
+      "target": "> 20%",
+      "measurement": "用户活跃度分析"
+    },
+    {
+      "name": "日均使用时长",
+      "target": "> 3分钟",
+      "measurement": "App使用时间统计"
+    },
+    {
+      "name": "用户评分",
+      "target": "App Store评分 > 4.5",
+      "measurement": "App Store评价"
+    },
+    {
+      "name": "付费转化率",
+      "target": "> 5% (如有付费功能)",
+      "measurement": "付费用户数 / 总用户数"
+    }
+  ],
+  "hypotheses": [
+    {
+      "hypothesis": "用户每天会打开App至少2次",
+      "validation": "统计日均打开次数",
+      "success": "日均打开次数 ≥ 2"
+    },
+    {
+      "hypothesis": "简洁的界面设计会让用户留存率提升20%",
+      "validation": "A/B测试不同界面版本",
+      "success": "简洁版留存率比复杂版高20%"
+    },
+    {
+      "hypothesis": "数据可视化会增加用户使用时长",
+      "validation": "对比有/无图表版本的使用时长",
+      "success": "有图表版本使用时长增加30%"
+    },
+    {
+      "hypothesis": "用户愿意为高级功能付费",
+      "validation": "推出付费版后观察付费转化率",
+      "success": "付费转化率 ≥ 5%"
+    }
+  ]
+}

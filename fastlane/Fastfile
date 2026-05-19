@@ -1,0 +1,98 @@
+# 全自动化iOS App流水线
+default_platform(:ios)
+
+platform :ios do
+  desc "完整的无人值守自动化流水线"
+  lane :full_automation do
+    UI.message "🚀 启动完整自动化流水线..."
+
+    # 1. 创意设计
+    UI.message "🎨 阶段1: 创意设计"
+    sh "python3 ../scripts/generate_app_idea.py --category Productivity > ../app_design.json"
+
+    app_name = sh("python3 -c \"import json; print(json.load(open('../app_design.json'))['app_name'])\"").strip
+    UI.message "📱 应用名称: #{app_name}"
+
+    # 2. 创建Xcode项目
+    UI.message "🏗️ 阶段2: 创建Xcode项目"
+    sh "cd ../projects && python3 ../scripts/create_xcode_project.py --name #{app_name} --design ../app_design.json"
+
+    # 3. 构建
+    UI.message "🔨 阶段3: 自动构建"
+    gym(
+      scheme: app_name,
+      project: "../projects/#{app_name}/#{app_name}.xcodeproj",
+      export_method: "app-store",
+      output_directory: "../build",
+      clean: true,
+      skip_package_dependencies_resolution: true
+    )
+
+    # 4. 上传（如果配置了TEAM_ID）
+    if ENV['TEAM_ID'] && !ENV['TEAM_ID'].empty?
+      UI.message "🚀 阶段4: 上传到App Store Connect"
+      pilot(
+        username: ENV['APPLE_ID'],
+        app_identifier: "com.autoapp.#{app_name.downcase}",
+        skip_waiting_for_build_processing: true,
+        distribute_external: false,
+        ipa: lane_context[SharedValues::IPA_OUTPUT_PATH]
+      )
+    else
+      UI.message "⚠️ TEAM_ID未设置，跳过上传步骤"
+    end
+
+    UI.message "✅ 全流程自动化完成！"
+  end
+
+  desc "监控审核状态"
+  lane :monitor_review do |options|
+    app_name = options[:app_name]
+    UI.message "🔍 开始监控 #{app_name} 的审核状态..."
+
+    max_checks = 100
+    check_count = 0
+
+    while check_count < max_checks do
+      check_count += 1
+      UI.message "⏳ 检查 #{check_count}/#{max_checks} - #{Time.now}"
+
+      # 这里应该调用App Store Connect API检查状态
+      # 目前模拟随机状态用于演示
+      status = ["WAITING_FOR_REVIEW", "IN_REVIEW", "APPROVED", "REJECTED"].sample
+
+      case status
+      when "APPROVED"
+        UI.success "🎉 App审核通过！"
+        break
+      when "REJECTED"
+        UI.error "❌ App审核被拒，立即放弃并启动新项目"
+        sh "cd .. && nohup bash scripts/auto_xcode_pipeline.sh > logs/new_pipeline.log 2>&1 &"
+        break
+      else
+        UI.message "⏳ 审核中 (#{status})，等待30分钟后再次检查..."
+        sleep(1800) # 30分钟
+      end
+    end
+  end
+
+  desc "检查收入数据"
+  lane :check_revenue do
+    UI.message "💰 检查收入数据..."
+
+    # 这里应该调用App Store Connect API获取收入
+    # 目前模拟数据
+    total_revenue = rand(0..500)
+    target_revenue = ENV['TARGET_REVENUE'] || 297
+
+    UI.message "📊 累计收入: $#{total_revenue}"
+    UI.message "🎯 目标收入: $#{target_revenue}"
+
+    if total_revenue >= target_revenue.to_i
+      UI.success "💰 账号已回本！请求新账号..."
+      # 这里可以添加通知逻辑
+    else
+      UI.message "⏳ 继续当前账号运营"
+    end
+  end
+end

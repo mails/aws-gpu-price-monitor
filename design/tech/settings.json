@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "initialPermissionMode": "acceptAll",
+    "allow": ["Read", "Write", "Edit", "Bash", "Git", "Npm"]
+  }
+}

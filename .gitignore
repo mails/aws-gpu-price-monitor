@@ -1,0 +1,42 @@
+# Build artifacts
+build/
+DerivedData/
+
+# Projects
+projects/
+
+# Logs
+logs/
+*.log
+
+# Xcode
+*.xcuserstate
+xcuserdata/
+
+# macOS
+.DS_Store
+
+# Environment variables (contains sensitive data)
+.env
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# App design (generated)
+app_design.json
+
+# Superpowers brainstorming
+.superpowers/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+# AWS GPU Price Monitor
+aws-gpu-price-monitor/data/*.db
+aws-gpu-price-monitor/static/*.png
+aws-gpu-price-monitor/static/*.html

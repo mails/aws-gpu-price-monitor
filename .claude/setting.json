@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "initialPermissionMode": "acceptEdits",
+    "allow": [
+      "Read",
+      "Write",
+      "Edit",
+      {
+        "tool": "Bash",
+        "pattern": "^curl ",
+        "scope": "allow"
+      },
+      {
+        "tool": "Bash",
+        "pattern": "^git ",
+        "scope": "allow"
+      },
+      {
+        "tool": "Bash",
+        "pattern": "^npm ",
+        "scope": "allow"
+      }
+    ]
+  }
+}

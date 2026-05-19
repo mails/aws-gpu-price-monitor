@@ -1,0 +1,26 @@
+# App Store Connect API 配置
+# 请复制此文件为 .appstore_config 并填写你的凭证
+
+# ========== 获取方法 ==========
+# 1. 登录 https://appstoreconnect.apple.com
+# 2. 进入 Users and Access > Keys
+# 3. 点击 Keys > App Store Connect API
+# 4. 点击 + 创建新Key
+# 5. 选择 App Manager 角色
+# 6. 下载私钥文件（.p8）并妥善保存
+# 7. 记录 Key ID 和 Issuer ID
+
+# API Key ID（创建Key时显示）
+KEY_ID=YourKeyID123
+
+# Issuer ID（在Users and Access页面顶部可见）
+ISSUER_ID=7e9df34c-0c3a-xxxx-xxxx-xxxxxxxxxxxx
+
+# 私钥文件完整路径（下载的 .p8 文件）
+# 建议放在安全位置，如 ~/.keys/ 目录
+PRIVATE_KEY_PATH=~/.keys/AuthKey_YourKeyID123.p8
+
+# ========== 配置示例 ==========
+# KEY_ID=ABC123DEF456
+# ISSUER_ID=7e9df34c-0c3a-1b2c-3d4e-5f6g7h8i9j0k
+# PRIVATE_KEY_PATH=/Users/yourname/.keys/AuthKey_ABC123DEF456.p8
