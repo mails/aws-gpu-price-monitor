@@ -1,0 +1,16 @@
+[Unit]
+Description=AWS GPU Price Monitor Web App
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/aws-gpu-price-monitor
+ExecStart=/usr/bin/python3 /opt/aws-gpu-price-monitor/main.py web
+Restart=always
+Environment="PATH=/usr/bin"
+Environment="LARK_APP_ID=your_app_id"
+Environment="LARK_APP_SECRET=your_app_secret"
+
+[Install]
+WantedBy=multi-user.target
