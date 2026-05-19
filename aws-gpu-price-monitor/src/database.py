@@ -212,13 +212,21 @@ class PriceDatabase:
     def insert_notification(self, timestamp: str, notification_type: str, summary: dict, sent: bool):
         """Insert a notification record"""
         import json
+        from decimal import Decimal
+
+        class DecimalEncoder(json.JSONEncoder):
+            def default(self, o):
+                if isinstance(o, Decimal):
+                    return str(o)
+                return super().default(o)
+
         conn = self._get_connection()
         cursor = conn.cursor()
 
         cursor.execute('''
             INSERT INTO notifications (timestamp, notification_type, summary, sent)
             VALUES (?, ?, ?, ?)
-        ''', (timestamp, notification_type, json.dumps(summary), sent))
+        ''', (timestamp, notification_type, json.dumps(summary, cls=DecimalEncoder), sent))
 
         conn.commit()
         conn.close()
