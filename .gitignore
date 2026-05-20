@@ -40,3 +40,4 @@ fastlane/test_output
 aws-gpu-price-monitor/data/*.db
 aws-gpu-price-monitor/static/*.png
 aws-gpu-price-monitor/static/*.html
+*.tar.gz

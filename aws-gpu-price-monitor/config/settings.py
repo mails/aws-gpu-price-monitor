@@ -25,7 +25,7 @@ GPU_MODELS = {
     'B300': ['p6-b300.48xlarge'],
     'B200': ['p6-b200.48xlarge'],
     'H200': ['p5e.48xlarge'],
-    'H100': ['p5.48xlarge', 'p5.4xlarge']
+    'H100': ['p5.48xlarge']
 }
 
 # AWS Price List API (optional, for fallback)

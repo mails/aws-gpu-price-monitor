@@ -139,14 +139,14 @@ class PriceDatabase:
         return [dict(row) for row in rows]
 
     def get_daily_aggregated(self, gpu_model: str, days: int = 30) -> List[Dict]:
-        """Get daily aggregated prices (latest per day)"""
+        """Get daily aggregated prices (max per day)"""
         conn = self._get_connection()
         cursor = conn.cursor()
 
         cutoff = (datetime.now() - timedelta(days=days)).strftime('%Y-%m-%d %H:%M:%S')
 
         cursor.execute('''
-            SELECT DATE(timestamp) as date, price, region, instance_type
+            SELECT DATE(timestamp) as date, MAX(price) as price, region, instance_type
             FROM price_records
             WHERE gpu_model = ? AND timestamp >= ?
             GROUP BY DATE(timestamp)
@@ -159,14 +159,14 @@ class PriceDatabase:
         return [dict(row) for row in rows]
 
     def get_weekly_aggregated(self, gpu_model: str, weeks: int = 30) -> List[Dict]:
-        """Get weekly aggregated prices (average per week)"""
+        """Get weekly aggregated prices (max per week)"""
         conn = self._get_connection()
         cursor = conn.cursor()
 
         cutoff = (datetime.now() - timedelta(weeks=weeks)).strftime('%Y-%m-%d %H:%M:%S')
 
         cursor.execute('''
-            SELECT strftime('%Y-%W', timestamp) as week, AVG(price) as avg_price
+            SELECT strftime('%Y-%W', timestamp) as week, MAX(price) as avg_price
             FROM price_records
             WHERE gpu_model = ? AND timestamp >= ?
             GROUP BY strftime('%Y-%W', timestamp)

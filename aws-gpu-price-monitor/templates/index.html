@@ -112,7 +112,8 @@
             </div>
             <div class="filter-group">
                 <strong>时间维度:</strong>
-                <button class="active" onclick="setDimension('day')">天</button>
+                <button class="active" onclick="setDimension('hour')">小时</button>
+                <button onclick="setDimension('day')">天</button>
                 <button onclick="setDimension('week')">周</button>
             </div>
         </div>
@@ -122,6 +123,9 @@
         </div>
 
         <h2>当前价格一览</h2>
+        <p style="color: #666; margin-bottom: 10px;">
+            <strong>价格维度说明：</strong>所有价格均为每小时价格，所有型号均为 8卡整机价格。
+        </p>
         <table class="price-table">
             <thead>
                 <tr>
@@ -146,7 +150,7 @@
 
     <script>
         let selectedModels = null;
-        let selectedDimension = 'day';
+        let selectedDimension = 'hour';
 
         function updateChart() {
             let url = '/chart?dimension=' + selectedDimension;
@@ -180,7 +184,8 @@
             // Update dimension buttons
             document.querySelectorAll('.filter-group:nth-of-type(2) button').forEach(btn => {
                 btn.classList.remove('active');
-                if ((btn.textContent === '天' && selectedDimension === 'day') ||
+                if ((btn.textContent === '小时' && selectedDimension === 'hour') ||
+                    (btn.textContent === '天' && selectedDimension === 'day') ||
                     (btn.textContent === '周' && selectedDimension === 'week')) {
                     btn.classList.add('active');
                 }
