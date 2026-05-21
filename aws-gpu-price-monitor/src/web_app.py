@@ -16,7 +16,7 @@ from src.visualizer import PriceVisualizer
 app = FastAPI(title="AWS GPU 价格监控")
 
 # Set up templates
-templates = Jinja2Templates(directory=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "templates")
+templates = Jinja2Templates(directory=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "templates"))
 
 # Mount static files
 os.makedirs(settings.STATIC_DIR, exist_ok=True)
@@ -42,7 +42,7 @@ async def index(request: Request):
 @app.get("/chart")
 async def get_chart(
     models: Optional[List[str]] = Query(None),
-    dimension: str = Query("day"),
+    dimension: str = Query("hour"),
     format: str = Query("html")
 ):
     """Get chart as HTML or PNG"""
@@ -90,7 +90,7 @@ async def detail(request: Request, gpu_model: str):
 @app.get("/chart/{gpu_model}")
 async def get_model_chart(
     gpu_model: str,
-    dimension: str = Query("day"),
+    dimension: str = Query("hour"),
     format: str = Query("html")
 ):
     """Get chart for specific model"""

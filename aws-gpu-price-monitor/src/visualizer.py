@@ -18,7 +18,7 @@ class PriceVisualizer:
     def generate_line_chart(
         self,
         gpu_models: List[str] = None,
-        time_dimension: str = 'day',
+        time_dimension: str = 'hour',
         max_points: int = 30
     ):
         """Generate price trend line chart"""
@@ -30,14 +30,31 @@ class PriceVisualizer:
         colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728']
 
         for idx, model in enumerate(gpu_models):
-            if time_dimension == 'day':
+            if time_dimension == 'hour':
+                history = self.db.get_history(model, days=2)
+                x_values = [row['timestamp'] for row in history]
+                y_values = [float(row['price']) for row in history]
+            elif time_dimension == 'day':
                 history = self.db.get_daily_aggregated(model, days=max_points)
-                x_values = [row['date'] for row in history]
+                x_values = [row['date'] for row in history]  # Already just date without time
                 y_values = [float(row['price']) for row in history]
             else:  # week
                 history = self.db.get_weekly_aggregated(model, weeks=max_points)
-                x_values = [row['week'] for row in history]
-                y_values = [float(row['avg_price']) for row in history]
+                x_values = []
+                y_values = []
+                for row in history:
+                    # Format week range like "5.18-5.24"
+                    if row.get('week_start') and row.get('week_end'):
+                        try:
+                            start_date = datetime.strptime(row['week_start'][:10], '%Y-%m-%d')
+                            end_date = datetime.strptime(row['week_end'][:10], '%Y-%m-%d')
+                            week_label = f"{start_date.month}.{start_date.day}-{end_date.month}.{end_date.day}"
+                        except:
+                            week_label = row['week']
+                    else:
+                        week_label = row['week']
+                    x_values.append(week_label)
+                    y_values.append(float(row['avg_price']))
 
             if x_values and y_values:
                 fig.add_trace(go.Scatter(

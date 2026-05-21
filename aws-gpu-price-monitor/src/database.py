@@ -166,7 +166,11 @@ class PriceDatabase:
         cutoff = (datetime.now() - timedelta(weeks=weeks)).strftime('%Y-%m-%d %H:%M:%S')
 
         cursor.execute('''
-            SELECT strftime('%Y-%W', timestamp) as week, MAX(price) as avg_price
+            SELECT
+                strftime('%Y-%W', timestamp) as week,
+                MAX(price) as avg_price,
+                MIN(timestamp) as week_start,
+                MAX(timestamp) as week_end
             FROM price_records
             WHERE gpu_model = ? AND timestamp >= ?
             GROUP BY strftime('%Y-%W', timestamp)
